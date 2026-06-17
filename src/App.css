@@ -1,0 +1,391 @@
+
+        .ht-root {
+          --ht-bg: #FAF7F2;
+          --ht-ink: #1F2A24;
+          --ht-ink-soft: #5B6760;
+          --ht-line: #E4DDD0;
+          --ht-card: #FFFFFF;
+          --ht-sage: #5C8A6B;
+          --ht-sage-soft: #E4EEE3;
+          --ht-clay: #D97757;
+          --ht-clay-dark: #BD5F40;
+          --ht-danger: #C25B4A;
+          --ht-shadow: 0 1px 2px rgba(31,42,36,0.04), 0 8px 24px rgba(31,42,36,0.06);
+
+          width: 100%;
+          min-height: 100vh;
+          background: var(--ht-bg);
+          color: var(--ht-ink);
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          display: flex;
+          flex-direction: column;
+          position: relative;
+          box-sizing: border-box;
+        }
+        .ht-root * { box-sizing: border-box; }
+
+        /* ---- Nav ---- */
+        .ht-nav {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 18px 20px 14px;
+          border-bottom: 1px solid var(--ht-line);
+          background: var(--ht-bg);
+          position: sticky;
+          top: 0;
+          z-index: 5;
+        }
+        .ht-nav-brand {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .ht-nav-mark {
+          width: 28px;
+          height: 28px;
+          border-radius: 8px;
+          background: var(--ht-sage);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #fff;
+          flex-shrink: 0;
+        }
+        .ht-nav-title {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: 19px;
+          letter-spacing: 0.2px;
+          font-weight: 600;
+        }
+        .ht-icon-btn {
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
+          border: none;
+          background: transparent;
+          color: var(--ht-ink-soft);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: background 0.15s ease, color 0.15s ease;
+        }
+        .ht-icon-btn:hover { background: var(--ht-line); color: var(--ht-ink); }
+
+        /* ---- Date strip ---- */
+        .ht-date-strip {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 18px;
+          padding: 22px 20px 18px;
+        }
+        .ht-date-chevron {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          border: 1px solid var(--ht-line);
+          background: var(--ht-card);
+          color: var(--ht-ink);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+        }
+        .ht-date-chevron:hover:not(:disabled) { background: var(--ht-sage-soft); }
+        .ht-date-chevron:active:not(:disabled) { transform: scale(0.94); }
+        .ht-date-chevron:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .ht-date-display { text-align: center; min-width: 180px; }
+        .ht-date-headline {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: 24px;
+          font-weight: 600;
+          line-height: 1.15;
+        }
+        .ht-date-sub {
+          font-size: 12.5px;
+          color: var(--ht-ink-soft);
+          letter-spacing: 0.4px;
+          text-transform: uppercase;
+          margin-top: 2px;
+        }
+
+        .ht-progress-line {
+          text-align: center;
+          font-size: 12.5px;
+          color: var(--ht-ink-soft);
+          padding-bottom: 6px;
+        }
+        .ht-progress-line strong { color: var(--ht-sage); font-weight: 700; }
+
+        /* ---- Habit list ---- */
+        .ht-list-wrap {
+          flex: 1;
+          padding: 6px 16px 120px;
+          max-width: 640px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .ht-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .ht-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          background: var(--ht-card);
+          border: 1px solid var(--ht-line);
+          border-radius: 14px;
+          padding: 14px 12px 14px 14px;
+          box-shadow: var(--ht-shadow);
+          transition: border-color 0.15s ease;
+        }
+        .ht-row:hover { border-color: #D4CBB8; }
+
+        .ht-checkbox {
+          flex-shrink: 0;
+          width: 24px;
+          height: 24px;
+          margin-top: 1px;
+          border-radius: 7px;
+          border: 1.8px solid #C9BFA8;
+          background: transparent;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          color: #fff;
+          transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+          padding: 0;
+        }
+        .ht-checkbox:hover { border-color: var(--ht-sage); }
+        .ht-checkbox:active { transform: scale(0.9); }
+        .ht-checkbox.is-checked {
+          background: var(--ht-sage);
+          border-color: var(--ht-sage);
+        }
+
+        .ht-row-text {
+          flex: 1;
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+          cursor: pointer;
+          padding-top: 1px;
+        }
+        .ht-row-name {
+          font-size: 15.5px;
+          font-weight: 600;
+          color: var(--ht-ink);
+          transition: color 0.15s ease;
+        }
+        .ht-row-name.is-checked {
+          color: var(--ht-ink-soft);
+          text-decoration: line-through;
+          text-decoration-color: #C9BFA8;
+        }
+        .ht-row-desc {
+          font-size: 13px;
+          color: var(--ht-ink-soft);
+          line-height: 1.4;
+        }
+
+        .ht-kebab-wrap { position: relative; flex-shrink: 0; }
+        .ht-kebab-btn {
+          width: 32px;
+          height: 32px;
+          border-radius: 8px;
+          border: none;
+          background: transparent;
+          color: var(--ht-ink-soft);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: background 0.15s ease;
+        }
+        .ht-kebab-btn:hover { background: var(--ht-line); color: var(--ht-ink); }
+        .ht-kebab-menu {
+          position: absolute;
+          right: 0;
+          top: 38px;
+          background: var(--ht-card);
+          border: 1px solid var(--ht-line);
+          border-radius: 12px;
+          box-shadow: 0 6px 20px rgba(31,42,36,0.14);
+          min-width: 150px;
+          padding: 6px;
+          z-index: 10;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .ht-kebab-item {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          width: 100%;
+          padding: 9px 10px;
+          border-radius: 8px;
+          border: none;
+          background: transparent;
+          font-size: 13.5px;
+          color: var(--ht-ink);
+          cursor: pointer;
+          text-align: left;
+          font-family: inherit;
+        }
+        .ht-kebab-item:hover { background: var(--ht-sage-soft); }
+        .ht-kebab-item--danger { color: var(--ht-danger); }
+        .ht-kebab-item--danger:hover { background: #F5E6E2; }
+
+        .ht-empty {
+          text-align: center;
+          padding: 60px 20px;
+          color: var(--ht-ink-soft);
+        }
+        .ht-empty-title {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: 18px;
+          color: var(--ht-ink);
+          margin-bottom: 6px;
+        }
+        .ht-empty-sub { font-size: 13.5px; }
+
+        /* ---- FAB ---- */
+        .ht-fab {
+          position: fixed;
+          left: 50%;
+          bottom: 26px;
+          transform: translateX(-50%);
+          width: 58px;
+          height: 58px;
+          border-radius: 50%;
+          border: none;
+          background: var(--ht-clay);
+          color: #fff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 10px 24px rgba(217,119,87,0.4), 0 2px 6px rgba(31,42,36,0.15);
+          transition: transform 0.15s ease, background 0.15s ease;
+          z-index: 8;
+        }
+        .ht-fab:hover { background: var(--ht-clay-dark); transform: translateX(-50%) scale(1.05); }
+        .ht-fab:active { transform: translateX(-50%) scale(0.96); }
+
+        /* ---- Modal ---- */
+        .ht-modal-overlay {
+          position: fixed;
+          inset: 0;
+          background: rgba(31,42,36,0.32);
+          backdrop-filter: blur(2px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          z-index: 50;
+          animation: ht-fade-in 0.15s ease;
+        }
+        @keyframes ht-fade-in { from { opacity: 0; } to { opacity: 1; } }
+        .ht-modal {
+          background: var(--ht-bg);
+          border-radius: 18px;
+          width: 100%;
+          max-width: 420px;
+          box-shadow: 0 24px 60px rgba(31,42,36,0.25);
+          border: 1px solid var(--ht-line);
+          animation: ht-pop-in 0.16s ease;
+        }
+        @keyframes ht-pop-in {
+          from { opacity: 0; transform: translateY(6px) scale(0.98); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .ht-modal--small { max-width: 380px; }
+        .ht-modal-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 18px 18px 4px 22px;
+        }
+        .ht-modal-head h2 {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: 19px;
+          font-weight: 600;
+          margin: 0;
+        }
+        .ht-modal-form {
+          padding: 14px 22px 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .ht-field { display: flex; flex-direction: column; gap: 6px; }
+        .ht-field-label {
+          font-size: 12.5px;
+          font-weight: 600;
+          color: var(--ht-ink-soft);
+          letter-spacing: 0.3px;
+        }
+        .ht-input, .ht-textarea {
+          border: 1.5px solid var(--ht-line);
+          background: var(--ht-card);
+          border-radius: 10px;
+          padding: 10px 12px;
+          font-size: 14.5px;
+          font-family: inherit;
+          color: var(--ht-ink);
+          outline: none;
+          resize: vertical;
+          transition: border-color 0.15s ease;
+        }
+        .ht-input:focus, .ht-textarea:focus { border-color: var(--ht-sage); }
+        .ht-field-error {
+          font-size: 12.5px;
+          color: var(--ht-danger);
+          margin: -8px 0 0;
+        }
+        .ht-confirm-text {
+          font-size: 14px;
+          color: var(--ht-ink-soft);
+          line-height: 1.5;
+          margin: 0;
+        }
+        .ht-modal-actions {
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+          margin-top: 6px;
+        }
+        .ht-btn {
+          padding: 9px 16px;
+          border-radius: 10px;
+          font-size: 14px;
+          font-weight: 600;
+          border: none;
+          cursor: pointer;
+          font-family: inherit;
+          transition: opacity 0.15s ease, background 0.15s ease;
+        }
+        .ht-btn--ghost { background: transparent; color: var(--ht-ink-soft); }
+        .ht-btn--ghost:hover { background: var(--ht-line); }
+        .ht-btn--primary { background: var(--ht-sage); color: #fff; }
+        .ht-btn--primary:hover { opacity: 0.9; }
+        .ht-btn--danger { background: var(--ht-danger); color: #fff; }
+        .ht-btn--danger:hover { opacity: 0.9; }
+
+        @media (max-width: 420px) {
+          .ht-date-strip { gap: 10px; }
+          .ht-date-display { min-width: 140px; }
+          .ht-date-headline { font-size: 20px; }
+        }
